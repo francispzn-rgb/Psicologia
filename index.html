@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensación, emoción y lenguaje | Wiki Fase 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1f3b;--paper:#f5f6fb;--card:#fff;--line:#dcdff0;--mut:#555b7a;--sen:#0e7490;--emo:#be185d;--len:#b45309;--ok:#15803d;--bad:#b91c1c;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.7 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+.sen{color:var(--sen)}.emo{color:var(--emo)}.len{color:var(--len)}
+.hero{background:var(--ink);color:#fff;padding:3.5rem 1.2rem 3rem}
+.hero-in{max-width:62rem;margin:0 auto;display:grid;gap:2rem;align-items:center;grid-template-columns:1.15fr .85fr}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);letter-spacing:-.015em}
+.hero h1 span:nth-child(1){color:#22d3ee}.hero h1 span:nth-child(2){color:#f472b6}.hero h1 span:nth-child(3){color:#fbbf24}
+.hero p{color:#c9cdea;margin:1rem 0 0;max-width:34rem}
+.hero .who{color:#9aa0c8;font-size:.95rem}
+.venn{width:100%;max-width:23rem;margin:0 auto}
+.venn circle{mix-blend-mode:screen}
+.venn text{font:700 15px "DM Sans",sans-serif;fill:#0f172a;text-anchor:middle}
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav div{max-width:62rem;margin:0 auto;padding:.7rem 1.2rem;display:flex;gap:.3rem 1.3rem;flex-wrap:wrap;font-size:.92rem}
+nav a{color:var(--ink);text-decoration:none;padding:.15rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:var(--emo);outline:none}
+main{max-width:46rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+section{padding-top:3rem}
+h2{font-size:1.9rem;padding-bottom:.5rem;margin-bottom:1rem;border-bottom:3px solid var(--ink)}
+h3{font-size:1.2rem;margin:1.6rem 0 .4rem}
+.lead{font-size:1.15rem;color:var(--mut)}
+.tri{display:grid;gap:1rem;margin:1.2rem 0}
+.p{background:color-mix(in srgb,var(--c) 7%,#fff);border-left:6px solid var(--c);border-radius:0 10px 10px 0;padding:1rem 1.3rem}
+.p h3{margin:0 0 .3rem;color:var(--c)}
+.p p{margin:.2rem 0}
+.src{font-size:.85rem;color:var(--mut)}
+.ph{border:2px dashed var(--line);border-radius:12px;padding:2.2rem 1rem;text-align:center;color:var(--mut);background:var(--card)}
+.media img,.media iframe{width:100%;border:0;border-radius:12px;display:block}
+.media iframe{aspect-ratio:16/9}
+.wrap{overflow-x:auto;margin:1rem 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.wrap svg{min-width:31rem;width:100%;height:auto;display:block}
+.wrap svg text{font-family:"DM Sans",sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:36rem;font-size:.93rem;line-height:1.5}
+th,td{padding:.7rem .8rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-weight:500}
+tr:last-child td{border-bottom:0}
+.dots{display:flex;gap:.45rem;margin:1.2rem 0 .2rem;align-items:center;font-weight:700}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;margin:1rem 0}
+.q p{margin:0 0 .8rem;font-weight:500}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.96rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .9rem;margin:.45rem 0;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--emo)}
+.opt:focus-visible{outline:3px solid var(--len);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:#e6f6ec}
+.opt.bad{border-color:var(--bad);background:#fbe9e9}
+.ex{font-size:.93rem;color:var(--mut);margin:.7rem 0 0}
+#fin{display:none;background:var(--ink);color:#fff;border-radius:14px;padding:1.3rem 1.4rem;margin:1.2rem 0}
+#fin p{margin:.3rem 0}
+ul{padding-left:1.2rem}li{margin:.4rem 0}
+.ref{padding-left:2rem;text-indent:-2rem;margin:.7rem 0;font-size:.95rem}
+footer{background:var(--ink);color:#9aa0c8;text-align:center;padding:1.6rem 1rem;font-size:.9rem}
+@media (max-width:760px){.hero-in{grid-template-columns:1fr}.venn{max-width:17rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.opt{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-in">
+<div>
+<h1><span>Sensación</span>, <span>emoción</span> y <span>lenguaje</span></h1>
+<p>Cómo se integran un proceso básico, uno activador y uno superior en la vida diaria y en el trabajo del psicólogo.</p>
+<p class="who">Procesos Psicológicos (402537623) · Fase 5 · UNAD<br><span id="nombre">Autor/a: escribe aquí tu nombre</span></p>
+</div>
+<svg class="venn" viewBox="0 0 400 370" role="img" aria-label="Tres círculos que se superponen: sensación, emoción y lenguaje, con la integración en el centro">
+<circle cx="150" cy="140" r="105" fill="#22d3ee"/><circle cx="250" cy="140" r="105" fill="#f472b6"/><circle cx="200" cy="228" r="105" fill="#fbbf24"/>
+<text x="108" y="108">Sensación</text><text x="292" y="108">Emoción</text><text x="200" y="312">Lenguaje</text>
+<text x="200" y="176" style="font-size:13px">integración</text>
+</svg>
+</div></header>
+<nav aria-label="Secciones"><div>
+<a href="#intro">Introducción</a><a href="#procesos">Los procesos</a><a href="#reflexion">Reflexión</a><a href="#interaccion">Interacción</a><a href="#graficos">Gráficos</a><a href="#trivia">Trivia</a><a href="#video">Video</a><a href="#conclusiones">Conclusiones</a><a href="#referencias">Referencias</a>
+</div></nav>
+<main>
+
+<section id="intro"><h2>Introducción al desafío</h2>
+<p class="lead">Cada día escuchamos, sentimos y hablamos casi al mismo tiempo, sin notar que detrás hay tres procesos psicológicos trabajando juntos.</p>
+<p>En esta Wiki se integran la <b class="sen">sensación</b> (proceso básico), la <b class="emo">emoción</b> (proceso activador de la conducta) y el <b class="len">lenguaje</b> (proceso superior). Al final puedes poner a prueba lo aprendido con una trivia de cinco preguntas.</p></section>
+
+<section id="procesos"><h2>Los tres procesos</h2>
+<div class="tri">
+<div class="p" style="--c:var(--sen)"><h3>Sensación · proceso básico</h3><p>Es la entrada de información: el pensamiento se alimenta de lo que captan los sentidos, como escuchar, ver y tocar (Jara, 2012, p. 56). En el lenguaje, el primer nivel de procesamiento es perceptivo: el oyente extrae los fonemas de la onda sonora (Ballesteros, 2014, p. 226).</p></div>
+<div class="p" style="--c:var(--emo)"><h3>Emoción · proceso activador</h3><p>Pone en marcha y dirige la conducta. Para Vygotsky, el pensamiento nace de la esfera motivacional, que incluye necesidades, intereses, afectos y emociones (Duque y Packer, 2014, p. 51).</p></div>
+<div class="p" style="--c:var(--len)"><h3>Lenguaje · proceso superior</h3><p>Es el proceso más específicamente humano. Sirve para comunicarse con otros y para representar internamente los pensamientos (Ballesteros, 2014, p. 222).</p></div>
+</div></section>
+
+<section id="reflexion"><h2>Reflexión escrita a mano</h2>
+<p>Texto reflexivo sobre la importancia de estudiar estos procesos en la formación como psicólogo.</p>
+<div class="media" id="foto"><div class="ph">Aquí va la fotografía o el escaneo de tu reflexión escrita a mano.</div></div></section>
+
+<section id="interaccion"><h2>¿Cómo se influyen los procesos?</h2>
+<h3>De los procesos básicos a los activadores y superiores</h3>
+<p><b class="sen">Sensación → lenguaje.</b> Comprender un discurso exige percibir los elementos fonéticos y luego combinarlos en palabras, frases y significado (Ballesteros, 2014, p. 227). Si la señal llega degradada, por ruido o pérdida auditiva, el conocimiento del lenguaje y del contexto la compensa (pp. 240-241). Si el niño no capta los sonidos, puede no adquirir el lenguaje (p. 243).</p>
+<p><b class="emo">Emoción → pensamiento y habla.</b> Detrás de cada pensamiento hay una tendencia afectivo-volitiva, y comprender el habla de alguien implica captar sus motivos (Duque y Packer, 2014, pp. 51-52). Los afectos también interactúan con el conocimiento y las habilidades de pensamiento en la creatividad (Almansa, 2012).</p>
+<p><b class="len">Lenguaje → procesos inferiores.</b> Las funciones superiores se construyen sobre las elementales y luego las informan y transforman (Duque y Packer, 2014, p. 37). Lenguaje y pensamiento son interdependientes: el lenguaje influye en cómo codificamos la realidad (Ballesteros, 2014, p. 244).</p>
+<h3>Interdependencia y caso práctico</h3>
+<p>Duque y Packer (2014) recomiendan estudiar sensación, emoción y lenguaje como un sistema dinámico y no por separado (p. 52). Su analogía del agua lo ilustra: al descomponerla en hidrógeno y oxígeno se pierden sus propiedades (p. 35).</p>
+<div class="p" style="--c:var(--ink)"><h3 style="color:var(--ink)">Caso: una practicante en un taller comunitario</h3>
+<p>Una madre cuenta, con la voz entrecortada, que su hijo adolescente dejó de ir al colegio. La practicante capta la voz, los silencios y la mirada (<span class="sen">sensación</span>), reconoce la angustia de la madre y la propia, y eso la motiva a ayudar (<span class="emo">emoción</span>), e interpreta el significado para elegir palabras, tono y ritmo que comuniquen su intención (<span class="len">lenguaje</span>). Su respuesta cambia el estado emocional de la madre, y eso cambia lo que la practicante percibe: el circuito se cierra.</p></div></section>
+
+<section id="graficos"><h2>Gráficos</h2>
+<h3>Gráfico 1. Diagrama de interacción</h3>
+<div class="wrap">
+<svg viewBox="0 0 680 250" role="img" aria-label="La sensación alimenta a la emoción y al lenguaje; la emoción orienta al lenguaje; el lenguaje retroalimenta a la sensación.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555b7a"/></marker></defs>
+<rect x="20" y="95" width="180" height="70" rx="12" fill="#e0f4f8" stroke="#0e7490" stroke-width="3"/>
+<text x="110" y="125" text-anchor="middle" font-weight="700" font-size="17">Sensación</text><text x="110" y="148" text-anchor="middle" font-size="13">proceso básico</text>
+<rect x="250" y="15" width="180" height="70" rx="12" fill="#fbe4ee" stroke="#be185d" stroke-width="3"/>
+<text x="340" y="45" text-anchor="middle" font-weight="700" font-size="17">Emoción</text><text x="340" y="68" text-anchor="middle" font-size="13">proceso activador</text>
+<rect x="480" y="95" width="180" height="70" rx="12" fill="#fcefd9" stroke="#b45309" stroke-width="3"/>
+<text x="570" y="125" text-anchor="middle" font-weight="700" font-size="17">Lenguaje</text><text x="570" y="148" text-anchor="middle" font-size="13">proceso superior</text>
+<path d="M200 105 L250 70" stroke="#555b7a" stroke-width="2" marker-end="url(#ar)" fill="none"/>
+<path d="M430 70 L480 105" stroke="#555b7a" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)" fill="none"/>
+<path d="M200 130 L480 130" stroke="#555b7a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)" fill="none"/>
+<path d="M480 155 C400 215 280 215 200 155" stroke="#555b7a" stroke-width="2" marker-end="url(#ar)" fill="none"/>
+<text x="340" y="208" text-anchor="middle" font-size="12">el lenguaje transforma lo que percibimos</text>
+<text x="340" y="123" text-anchor="middle" font-size="12">entrada sonora y visual</text>
+<text x="165" y="68" text-anchor="middle" font-size="12">da sentido afectivo</text>
+<text x="515" y="68" text-anchor="middle" font-size="12">orienta lo que se dice</text>
+</svg></div>
+<h3>Gráfico 2. Cuadro comparativo</h3>
+<div class="wrap"><table>
+<thead><tr><th>Proceso</th><th>Tipo</th><th>Función principal</th><th>Papel en la trivia</th><th>Fuente</th></tr></thead>
+<tbody>
+<tr><td class="sen"><b>Sensación</b></td><td>Básico</td><td>Capta la información del medio</td><td>Se perciben los enunciados</td><td>Jara (2012); Ballesteros (2014)</td></tr>
+<tr><td class="emo"><b>Emoción</b></td><td>Activador</td><td>Motiva y orienta la conducta</td><td>El reto y la curiosidad sostienen la participación</td><td>Duque y Packer (2014)</td></tr>
+<tr><td class="len"><b>Lenguaje</b></td><td>Superior</td><td>Comunica y representa el pensamiento</td><td>Se comprenden las preguntas y se razona la respuesta</td><td>Ballesteros (2014)</td></tr>
+</tbody></table></div></section>
+
+<section id="trivia"><h2>Trivia: ¿cómo se integran los tres procesos?</h2>
+<p><b>Objetivo.</b> Reconocer, mediante cinco preguntas, cómo se relacionan sensación, emoción y lenguaje y por qué comprender su integración importa en la vida cotidiana y en la psicología.</p>
+<p><b>Reglas.</b> Lee cada pregunta y elige una sola respuesta. Después de responder, lee la explicación. Cada acierto suma un punto, hasta cinco.</p>
+<div class="dots" id="dots" aria-live="polite"></div>
+<div id="quiz"></div>
+<div id="fin" aria-live="polite"></div>
+<h3>Cómo interactúan los procesos durante la trivia</h3>
+<ul>
+<li><b class="sen">Sensación:</b> la persona capta cada enunciado por los sentidos. Sin esa entrada no hay tarea.</li>
+<li><b class="emo">Emoción:</b> el reto, la curiosidad y la satisfacción de acertar sostienen la motivación para seguir.</li>
+<li><b class="len">Lenguaje:</b> entender los enunciados, comparar opciones y razonar la respuesta exige comprensión y uso del lenguaje.</li>
+</ul>
+<p>Los tres funcionan como un sistema dinámico, no por separado (Duque y Packer, 2014).</p></section>
+
+<section id="video"><h2>Video</h2>
+<div class="media" id="vid"><div class="ph">Aquí va tu video de elaboración propia.</div></div></section>
+
+<section id="conclusiones"><h2>Conclusiones</h2>
+<ul>
+<li>La sensación aporta la información de entrada que hace posibles la emoción y el lenguaje (Jara, 2012; Ballesteros, 2014).</li>
+<li>La emoción orienta y motiva el pensamiento y el habla (Duque y Packer, 2014).</li>
+<li>El lenguaje no solo comunica: también regula y transforma los procesos inferiores (Duque y Packer, 2014; Ballesteros, 2014).</li>
+<li>Para el psicólogo, comprender esta integración es la base para escuchar, interpretar motivos y responder con empatía en contextos comunitarios diversos.</li>
+</ul></section>
+
+<section id="referencias"><h2>Referencias</h2>
+<p class="ref">Almansa, P. (2012). Qué es el pensamiento creativo. <i>Index de Enfermería, 21</i>(3), 165-168. https://dx.doi.org/10.4321/S1132-12962012000200012</p>
+<p class="ref">Ballesteros Jiménez, S. (2014). <i>Habilidades cognitivas básicas: formación y deterioro</i>. UNED - Universidad Nacional de Educación a Distancia.</p>
+<p class="ref">Duque, M. P., y Packer, M. J. (2014). Pensamiento y lenguaje. El proyecto de Vygotsky para resolver la crisis de la psicología. <i>Tesis Psicológica, 9</i>(2), 30-57.</p>
+<p class="ref">Jara, V. (2012). Desarrollo del pensamiento y teorías cognitivas para enseñar a pensar y producir conocimientos. <i>Sophia, Colección de Filosofía de la Educación, 12</i>, 53-66. https://www.redalyc.org/articulo.oa?id=441846101004</p></section>
+</main>
+<footer>Wiki Fase 5 · Procesos Psicológicos · UNAD</footer>
+<script>
+/* PERSONALIZA AQUÍ: tu nombre, la URL de tu foto y la URL de inserción (embed) de tu video */
+var CONFIG={nombre:"",foto:"",video:""};
+if(CONFIG.nombre){document.getElementById("nombre").textContent="Autor/a: "+CONFIG.nombre}
+if(CONFIG.foto){var im=document.createElement("img");im.src=CONFIG.foto;im.alt="Reflexión escrita a mano";document.getElementById("foto").replaceChildren(im)}
+if(CONFIG.video){var fr=document.createElement("iframe");fr.src=CONFIG.video;fr.title="Video de elaboración propia";fr.allowFullscreen=true;document.getElementById("vid").replaceChildren(fr)}
+var Q=[
+{q:"Alguien te habla y el sonido llega a tu oído. Según Ballesteros (2014), ¿cuál es el primer nivel del procesamiento del lenguaje?",o:["El nivel del discurso, donde se integra el significado del texto","El nivel perceptivo, donde se extraen los fonemas de la onda sonora","El nivel de la frase, donde actúan la sintaxis y la semántica","El nivel léxico, donde se accede al significado de las palabras"],c:1,e:"El procesamiento empieza en el nivel perceptivo y solo después pasa al léxico, al de la frase y al del discurso. La sensación es la puerta de entrada del lenguaje."},
+{q:"En una cafetería con mucho ruido, una persona mayor con menor agudeza auditiva logra seguir la conversación. Según Ballesteros (2014), ¿qué lo explica?",o:["Su conocimiento del lenguaje y del contexto compensa la señal sonora deficiente","El ruido mejora la percepción del habla en la vejez","El oído se adapta por completo y recupera su agudeza","Las personas mayores no necesitan procesar los sonidos del habla"],c:0,e:"Cuando la señal llega degradada, el conocimiento lingüístico y el contexto compensan la pérdida. Lenguaje y sensación se influyen en ambos sentidos."},
+{q:"Según Vygotsky (en Duque y Packer, 2014), ¿de dónde surge el pensamiento?",o:["Únicamente de otros pensamientos anteriores","Del lenguaje externo que el niño escucha de los adultos","De la esfera motivacional: necesidades, intereses, afectos y emociones","Solo de la información que captan los sentidos"],c:2,e:"Detrás de cada pensamiento hay una tendencia afectivo-volitiva. La emoción, como proceso activador, pone en marcha y orienta el pensamiento y el habla."},
+{q:"Ardila (2011) retoma a Salovey y Mayer: ¿qué es la inteligencia emocional?",o:["La capacidad de recordar vivencias del pasado con detalle","El puntaje que se obtiene en un test de cociente intelectual","La habilidad para hablar varios idiomas con fluidez","La capacidad de reconocer los sentimientos propios y ajenos y de manejarlos"],c:3,e:"Es la capacidad de reconocer los sentimientos propios y ajenos y manejarlos. Para un psicólogo integra la percepción de lo que el otro expresa, la emoción y el lenguaje para responder."},
+{q:"Vygotsky usa la analogía del agua (H₂O) para estudiar las funciones psicológicas. ¿Qué enseñanza deja según Duque y Packer (2014)?",o:["Las funciones psicológicas deben estudiarse aisladas para ser más precisas","Los procesos básicos son más importantes que los superiores","Al separar un todo en elementos se pierden sus propiedades; hay que estudiar las funciones como un sistema","El lenguaje y la emoción son independientes entre sí"],c:2,e:"Como el agua pierde sus propiedades al separarla en elementos, sensación, emoción y lenguaje forman un sistema dinámico en el que cada función influye en las demás."}
+];
+var done=0,pts=0,box=document.getElementById("quiz"),dots=document.getElementById("dots"),dEls=[];
+Q.forEach(function(){var d=document.createElement("span");d.className="dot";dots.appendChild(d);dEls.push(d)});
+var tx=document.createElement("span");tx.textContent=" 0 de 5";dots.appendChild(tx);
+Q.forEach(function(it,i){
+var d=document.createElement("div");d.className="q";
+var p=document.createElement("p");p.textContent=(i+1)+". "+it.q;d.appendChild(p);
+var ex=document.createElement("p");ex.className="ex";ex.hidden=true;
+var bs=[];
+it.o.forEach(function(t,j){
+var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=t;
+b.addEventListener("click",function(){
+bs.forEach(function(x){x.disabled=true});
+var ok=j===it.c;
+if(ok){b.classList.add("ok");pts++}else{b.classList.add("bad");bs[it.c].classList.add("ok")}
+dEls[i].classList.add(ok?"ok":"bad");
+ex.textContent=(ok?"Correcto. ":"No era esa. ")+it.e;ex.hidden=false;
+done++;tx.textContent=" "+pts+" de 5";
+if(done===Q.length){
+var m=pts===5?"Excelente: integraste los tres procesos.":pts>=3?"Muy bien: ya ves cómo se relacionan.":"Buen intento: vuelve a leer la sección de interacción y prueba de nuevo.";
+var f=document.getElementById("fin");
+f.innerHTML="<p><b>Obtuviste "+pts+" de 5.</b> "+m+"</p><p>Reflexión final: ¿en qué situación de tu vida diaria o de tu futura práctica como psicólogo notaste que escuchar, sentir y hablar dependen unos de otros?</p>";
+f.style.display="block";
+}
+});
+bs.push(b);d.appendChild(b);
+});
+d.appendChild(ex);box.appendChild(d);
+});
+</script>
+</body>
+</html>
